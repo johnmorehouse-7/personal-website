@@ -3,6 +3,7 @@
 # Slide decks mapped from each deck's title slide.
 
 - order: 1
+  essay: "clean-air-act"
   status: "Published"
   year: "2025"
   venue: "Journal of the Association of Environmental and Resource Economists"

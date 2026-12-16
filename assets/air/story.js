@@ -25,11 +25,32 @@ tabs('view',i=>{
     ? 'The arrow follows the prevailing wind. Green shows the upwind part of Northampton County. Almost all of the striped downwind wedge falls outside the county.'
     : 'The Delaware River (blue) marks the state border. The dotted line measures the straight-line distance between the plant and the Columbia air monitor.';
 });
-tabs('area', i => {
-  for (const [id,values] of Object.entries({coal:[56.81,53.89],gas:[49.44,45.77]})) {
-    const el = byId(id);
-    el.value = values[i]+'%';
-    el.nextElementSibling.style.width = el.value;
+// Table 1, panels C, A and B. Fill five dots per column, left to right.
+const comparisons=[
+  {border:'both borders',coal:34.82,gas:25.04,expected:25,copy:byId('wind-result').textContent},
+  {border:'the county line',coal:56.81,gas:49.44,expected:50,copy:'For the county alone, we’d expect half the plants to fit the pattern. Natural gas was close to half. Coal was nearly seven percentage points above it.'},
+  {border:'the state line',coal:53.89,gas:45.77,expected:50,copy:'At the state line, the benchmark is half. Coal plants came in about four percentage points above it. Gas plants came in about four points below.'}
+];
+const samples=document.querySelector('.samples');
+for(const field of samples.querySelectorAll('.plant-field')){
+  for(let i=0;i<100;i++){
+    const dot=document.createElement('i');
+    dot.style.setProperty('--delay',i*13+'ms');
+    field.append(dot);
+  }
+}
+tabs('area',i=>{
+  const result=comparisons[i];
+  byId('wind-heading').textContent='How often did the pattern hold at '+result.border+'?';
+  byId('wind-result').textContent=result.copy;
+  byId('wind-key').textContent='The dashed line marks the '+result.expected+'% expected if wind played no role.';
+  samples.style.setProperty('--expected',result.expected+'%');
+  for(const fuel of ['coal','gas']){
+    const share=result[fuel];
+    byId(fuel).value=share.toFixed(1)+'%';
+    [...samples.querySelectorAll('.'+fuel+' i')].forEach((dot,k)=>{
+      dot.classList.toggle('filled',k<Math.round(share));
+    });
   }
 });
 // National inventories and all-site monitor medians use different definitions.
@@ -158,6 +179,7 @@ function playOnView(target,play,hasStarted){
   observer.observe(target);
 }
 playOnView(plot,playTrend,()=>started);
+playOnView(samples,()=>samples.classList.add('counting'),()=>false);
 const hour = byId('hour');
 const ctx = byId('dots').getContext('2d');
 let data;
@@ -416,12 +438,12 @@ function layout() {
         for(const el of [headline,one('.panorama')]) el.removeAttribute('style');
       }
       if(scene.id==='ch1') one('.plate img').removeAttribute('style');
-      scene.querySelector('.chart')?.style.removeProperty('--reveal');
     }
   }
   scrollStory();
 }
 function activeChapter(){
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-1) return chapters.length-1;
   return chapters.findLastIndex(el => (el.closest('.reel')||el).getBoundingClientRect().top <= innerHeight*.38);
 }
 function scrollStory() {
@@ -457,6 +479,7 @@ for(const [i,link] of links.entries()){
     (chapters[i].closest('.reel')||chapters[i]).scrollIntoView();
   });
 }
+document.addEventListener('toggle',scrollStory,true);
 addEventListener('scroll',scrollStory,{passive:true});
 addEventListener('resize',layout);
 reduce.addEventListener('change',()=>{reading=reduce.matches;layout();});

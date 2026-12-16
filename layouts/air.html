@@ -107,7 +107,7 @@
       <h2>Six hours</h2>
       <p>At Portland, smoke only had to cross a river to reach another state. Nationwide, how much coal pollution was outside its home state six hours after release?</p>
       <p>Ed Rubin and I used a model from NOAA to follow emissions from coal plants across the US. We started the clock as the pollution left each smokestack.</p>
-      <p>By hour six, roughly half the modeled sulfur dioxide was outside the state where it started. The share was 59% in January 2005 and 42% in July.</p>
+      <p>By hour six, roughly half the modeled sulfur dioxide was outside the state where it started. The share was 59% in January 2005 and 42% in July.<sup><a id="transportRef" href="#transportNote" aria-label="Footnote 1, modeled pollution transport">1</a></sup></p>
       <p>That brings us back to Portland. Did the direction of the wind influence where people chose to build coal plants?</p>
     </article>
   </section>
@@ -116,7 +116,7 @@
       <small>04 &nbsp; / &nbsp; The Delaware River</small>
       <h2>The view from the other bank</h2>
       <p>Imagine you’re choosing a site for a coal plant. The jobs and tax revenue stay in your county. Would you rather have the wind carry smoke across your county or out of it?</p>
-      <p>Look at Portland. We drew two 90-degree wedges from the plant, one pointing downwind and one pointing upwind. About 26% of Northampton County lay in the upwind wedge. Less than 0.1% lay in the downwind one.</p>
+      <p>Look at Portland. We drew two 90-degree wedges from the plant, one pointing downwind and one pointing upwind. About 26% of Northampton County lay in the upwind wedge. Less than 0.1% lay in the downwind one.<sup><a id="wedgeRef" href="#wedgeNote" aria-label="Footnote 2, the Delaware River map">2</a></sup></p>
       <p>In 2010, New Jersey installed the Columbia air monitor in Knowlton Township, just over a mile from the plant. The state could measure what came across the river. It couldn’t set emissions limits on the other bank.</p>
     </article>
     {{ partial "air-river.html" . }}
@@ -124,20 +124,32 @@
   <section class="pair" id="ch5">
     <article>
       <small>05 &nbsp; / &nbsp; A national test</small>
-      <h2>Was Portland unusual?</h2>
-      <p>One plant can’t tell us why someone picked a particular site. Even a map full of plants on borders could fool us. Power plants need water, and many borders follow rivers.</p>
-      <p>So Ed and I asked a different question. Across the country, how often did a plant have less land downwind than upwind in its home county? If wind played no role in siting, we’d expect about half.</p>
-      <p>For coal, we got nearly 57%. For natural gas, which burns more cleanly, we got 49%. Coal plants showed the pattern we’d expect if decision-makers favored sites that sent pollution elsewhere.</p>
-      <p>We can’t tell what motivated any one decision or whether the law changed where plants were built. For New Jersey, the immediate question was simpler. Who could make Portland cut its emissions?</p>
+      <h2>Why this side of the river?</h2>
+      <p>Power plants need water. That helps explain why Portland sits along the Delaware. But did the direction of the wind matter, too?</p>
+      <p>Ed and I drew the same two wedges around plants nationwide. We counted how often the downwind wedge covered less of the plant’s own county than the upwind wedge did. Then we did the same for states.</p>
+      <p id="wind-result">If wind played no role in siting, we’d expect about one plant in four to fit that pattern at both borders. That’s almost exactly what we found for natural gas. For coal, it was closer to one in three.</p>
+      <p>The pattern suggests wind mattered for coal. It can’t tell us why anyone chose Portland. By 2010, New Jersey had a more urgent question. Who could make the plant cut emissions?</p>
     </article>
-    <figure class="chart">
-      <small>Share with less land downwind</small>
-      <div class="tabs"><button aria-pressed="true" data-area="0">County</button><button aria-pressed="false" data-area="1">State</button></div>
-      <div class="barlist">
-        <div>Coal · 514 plants <output id="coal"></output><div class="bar"></div></div>
-        <div>Natural gas · 1,254 plants <output id="gas"></output><div class="bar"></div></div>
+    <figure class="siting">
+      <h3 id="wind-heading">How often did the pattern hold at both borders?</h3>
+      <div class="tabs" aria-label="Borders tested">
+        <button aria-pressed="true" data-area="0">Both borders</button>
+        <button aria-pressed="false" data-area="1">County</button>
+        <button aria-pressed="false" data-area="2">State</button>
       </div>
-      <figcaption>Dashed line at 50% &nbsp;·&nbsp; Expected if wind played no role<br>Morehouse &amp; Rubin, <a href="https://edrub.in/Papers/draft-plant-locations.pdf#page=13">2022 working paper, Table 1</a>.</figcaption>
+      <div class="samples" aria-live="polite">
+        {{ range $fuel,$label := dict "coal" "Coal" "gas" "Natural gas" }}
+        <div class="fuel {{ $fuel }}">
+          <div class="fuel-title">{{ $label }} <output id="{{ $fuel }}"></output></div>
+          <div class="plant-field" aria-hidden="true"></div>
+        </div>
+        {{ end }}
+      </div>
+      <figcaption><span id="wind-key"></span> Each dot represents one percentage point, rounded.</figcaption>
+      <details class="sources"><summary>How we calculated the benchmark</summary>
+        <p>Under our assumptions, a plant is equally likely to have more or less local land downwind than upwind. That gives us a 50% benchmark for each border. If the two outcomes are independent, the chance of both is ½ × ½, or 25%.</p>
+        <p>We compared 514 coal plants and 1,254 natural gas plants. Our joint test compares each fuel with the benchmark. It doesn’t establish whether the Clean Air Act changed siting decisions. See Morehouse &amp; Rubin, <a href="https://edrub.in/Papers/draft-plant-locations.pdf#page=13">2022 working paper, Table 1</a>.</p>
+      </details>
     </figure>
   </section>
   <section id="ch6">
@@ -148,7 +160,7 @@
         <p>New Jersey took its case to Washington. In 1977, Congress had given downwind states a way to ask EPA to act against a polluter across state lines.</p>
         <p>In 2011, <a href="https://www.govinfo.gov/content/pkg/FR-2011-11-07/pdf/2011-28816.pdf">EPA granted New Jersey’s petition</a>. It found that Portland’s sulfur dioxide contributed to air quality problems in four New Jersey counties and ordered the plant to cut emissions.</p>
         <p>A separate <a href="https://nj.gov/dep/docs/genon_consentdecree.pdf#page=6">2013 settlement</a> with New Jersey and Connecticut gave Portland’s two coal units until June 1, 2014, to stop burning coal. Portland burned its last coal that year.</p>
-        <p>On April 2, 2014, the Columbia monitor recorded <strong>124 parts per billion</strong> of sulfur dioxide in a single hour. From June 1 through the end of 2015, the highest hourly reading was <strong>9</strong>.</p>
+        <p>On April 2, 2014, the Columbia monitor recorded <strong>124 parts per billion</strong> of sulfur dioxide in a single hour. From June 1 through the end of 2015, the highest hourly reading was <strong>9</strong>.<sup><a id="monitorRef" href="#monitorNote" aria-label="Footnote 3, Columbia monitor readings">3</a></sup></p>
       </article>
       <figure>
         <small>Daily peak sulfur dioxide · Columbia, NJ</small>
@@ -248,18 +260,35 @@
   </div>
 </main>
 <footer id="ch8">
-  <h3>Sources &amp; methods</h3>
-  <p>Visual essay by <a href="/">John Morehouse</a>. Research with Edward Rubin, <a href="https://doi.org/10.1086/740146"><i>Downwind and Out</i></a>, JAERE (2026). <a href="/files/slides/osweet.pdf">Slides</a> · <a href="https://github.com/edrubin/plant-locations">Replication files</a></p>
-  <p>Columbia readings come from EPA’s daily sulfur dioxide files for <a href="https://aqs.epa.gov/aqsweb/airdata/daily_42401_2013.zip">2013</a>, <a href="https://aqs.epa.gov/aqsweb/airdata/daily_42401_2014.zip">2014</a> and <a href="https://aqs.epa.gov/aqsweb/airdata/daily_42401_2015.zip">2015</a> (ZIP). We used the highest reported one-hour concentration on each local date at site 34-041-0007, including days with partial coverage. The chart marks the settlement deadline. New Jersey describes the end of coal burning and longer-term trends in its <a href="https://dep.nj.gov/wp-content/uploads/airmon/network-assessment/nj-network-assessment-2025.pdf#page=50">2025 monitoring assessment</a>.</p>
-  <p>The Delaware map uses plant 3113 from our <a href="https://github.com/edrubin/plant-locations/tree/58a4cfd16f15e943d3efdb11e0b37eb5608921b8">replication archive</a>, 2016 Census county boundaries and the <a href="https://www.epa.gov/sites/default/files/2017-12/documents/njplan2017.pdf#page=20">Columbia monitor coordinates</a>. The wedges compare land area using prevailing wind. They do not predict concentrations at the monitor. See the <a href="https://www.govinfo.gov/content/pkg/FR-2011-11-07/pdf/2011-28816.pdf">EPA finding</a> and <a href="https://dep.nj.gov/wp-content/uploads/airmon/2021-nj-aq-report.pdf#page=68">New Jersey’s account</a>.</p>
-  <p>The paper summarizes six-hour departures as 99% from the source county and 50% from the source state. The animation breaks out the estimates by month and pollutant. We used NOAA’s HYSPLIT model to simulate particle transport. The hourly display uses emissions-weighted shares outside each jurisdiction at that hour. The map sums modeled mass across particle locations over the full 48 hours. Neither visualization estimates how much people inhaled. Map boundaries from <a href="https://github.com/topojson/us-atlas">US Atlas</a>. The landscape prints are illustrations, including an imagined view of Donora.</p>
-  <details class="sources">
-    <summary>EPA data and national comparisons, 1990–2025</summary>
+  <small>08 &nbsp; / &nbsp; Sources &amp; methods</small>
+  <h3><a href="https://doi.org/10.1086/740146">Downwind and Out: The Strategic Dispersion of Power Plants and Their Pollution ↗</a></h3>
+  <p>John M. Morehouse and Edward Rubin · <i>Journal of the Association of Environmental and Resource Economists</i>, 2026</p>
+  <p class="research-links"><a href="/files/slides/osweet.pdf">Slides</a> · <a href="https://github.com/edrubin/plant-locations">Replication files</a></p>
+  <details>
+    <summary>Where does the Clean Air Act history come from?</summary>
+    <p>History from EPA’s <a href="https://archive.epa.gov/ocir/hearings/testimony/106_1999_2000/web/pdf/111300js.pdf#page=4">Donora testimony</a>, <a href="https://www.epa.gov/clean-air-act-overview/evolution-clean-air-act">legislative timeline</a>, <a href="https://www.epa.gov/system/files/documents/2025-07/1970-aqcd_co-9100e2ua_0.pdf#page=4">air quality regions</a>, <a href="https://www.epa.gov/ground-level-ozone-pollution/timeline-ozone-national-ambient-air-quality-standards-naaqs">first standards</a>, <a href="https://www3.epa.gov/ttn/naaqs/aqmguide/collection/cp2_old/20050512_70fr_2516225405_clean_air_interstate_rule.pdf">interstate rule</a> and <a href="https://www.epa.gov/Cross-State-Air-Pollution/date-change-affirmation-rules-cross-state-air-pollution-rule-csapr">implementation dates</a>, and the Supreme Court’s <a href="https://www.law.cornell.edu/supremecourt/text/12-1182"><i>EPA v. EME Homer City</i></a> opinion.</p>
+  </details>
+  <details>
+    <summary>How do we compare national air pollution trends?</summary>
+    <p>Emissions measure how much pollution enters the air. Concentrations measure how much is in the air at monitoring sites. The chart sets each pollutant’s 1990 value to 100 so you can compare changes through 2025.</p>
     <p>Annual chart data come from EPA’s <a href="https://www.epa.gov/air-emissions-inventories/air-pollutant-emissions-trends-data">Tier 1 emissions inventory</a> and all-site median files for <a href="https://www.epa.gov/air-trends/sulfur-dioxide-trends">SO₂</a>, <a href="https://www.epa.gov/air-trends/nitrogen-dioxide-trends">NO₂</a>, <a href="https://www.epa.gov/air-trends/carbon-monoxide-trends">CO</a>, <a href="https://www.epa.gov/air-trends/particulate-matter-pm10-trends">PM₁₀</a> and <a href="https://www.epa.gov/air-trends/ozone-trends">ozone</a>.</p>
     <p>EPA’s <a href="https://www.epa.gov/air-trends/air-quality-national-summary">national concentration summary</a> uses different statistics from the annual all-site medians above. It reports declines of 94% for one-hour SO₂, 65% for annual NO₂, 81% for CO, 24% for 24-hour PM₁₀ and 24% for eight-hour ozone. National changes reflect many factors and cannot isolate the effects of one law.</p>
   </details>
-  <p>History from EPA’s <a href="https://archive.epa.gov/ocir/hearings/testimony/106_1999_2000/web/pdf/111300js.pdf#page=4">Donora testimony</a>, <a href="https://www.epa.gov/clean-air-act-overview/evolution-clean-air-act">legislative timeline</a>, <a href="https://www.epa.gov/system/files/documents/2025-07/1970-aqcd_co-9100e2ua_0.pdf#page=4">air quality regions</a>, <a href="https://www.epa.gov/ground-level-ozone-pollution/timeline-ozone-national-ambient-air-quality-standards-naaqs">first standards</a>, <a href="https://www3.epa.gov/ttn/naaqs/aqmguide/collection/cp2_old/20050512_70fr_2516225405_clean_air_interstate_rule.pdf">interstate rule</a> and <a href="https://www.epa.gov/Cross-State-Air-Pollution/date-change-affirmation-rules-cross-state-air-pollution-rule-csapr">implementation dates</a>, and the Supreme Court’s <a href="https://www.law.cornell.edu/supremecourt/text/12-1182"><i>EPA v. EME Homer City</i></a> opinion.</p>
-  <div class="row"><a href="/">← John Morehouse</a><a href="#top">Back to top ↑</a></div>
+  <details>
+    <summary>What does the six-hour figure measure?¹</summary>
+    <p id="transportNote">Ed and I used NOAA’s HYSPLIT model to follow particles released from coal plants. At each hour, we calculated the share of modeled pollution outside the county or state where it started, weighting plants by their emissions.</p>
+    <p>The paper summarizes the shares at six hours as 99% outside the county and 50% outside the state. The animation separates the results by month and pollutant. The map combines modeled mass across particle locations over all 48 hours. Neither estimates how much pollution people inhaled. <a href="#transportRef">Back to Six hours ↑</a></p>
+  </details>
+  <details>
+    <summary>How did we draw the wedges on the Delaware River map?²</summary>
+    <p id="wedgeNote">The Delaware map uses plant 3113 from our <a href="https://github.com/edrubin/plant-locations/tree/58a4cfd16f15e943d3efdb11e0b37eb5608921b8">replication archive</a>, 2016 Census county boundaries and the <a href="https://www.epa.gov/sites/default/files/2017-12/documents/njplan2017.pdf#page=20">Columbia monitor coordinates</a>. The wedges compare land area using prevailing wind. They do not predict concentrations at the monitor. See the <a href="https://www.govinfo.gov/content/pkg/FR-2011-11-07/pdf/2011-28816.pdf">EPA finding</a> and <a href="https://dep.nj.gov/wp-content/uploads/airmon/2021-nj-aq-report.pdf#page=68">New Jersey’s account</a>. <a href="#wedgeRef">Back to the river ↑</a></p>
+  </details>
+  <details>
+    <summary>How did we calculate the Columbia monitor’s daily peak?³</summary>
+    <p id="monitorNote">Columbia readings come from EPA’s daily sulfur dioxide files for <a href="https://aqs.epa.gov/aqsweb/airdata/daily_42401_2013.zip">2013</a>, <a href="https://aqs.epa.gov/aqsweb/airdata/daily_42401_2014.zip">2014</a> and <a href="https://aqs.epa.gov/aqsweb/airdata/daily_42401_2015.zip">2015</a> (ZIP). We used the highest reported one-hour concentration on each local date at site 34-041-0007, including days with partial coverage. The chart marks the settlement deadline. New Jersey describes the end of coal burning and longer-term trends in its <a href="https://dep.nj.gov/wp-content/uploads/airmon/network-assessment/nj-network-assessment-2025.pdf#page=50">2025 monitoring assessment</a>. <a href="#monitorRef">Back to the monitor ↑</a></p>
+  </details>
+  <p class="credits">Visual essay by <a href="/">John Morehouse</a> and ChatGPT. The landscape prints are illustrations, including an imagined view of Donora. Map boundaries from <a href="https://github.com/topojson/us-atlas">US Atlas</a>.</p>
+  <a href="#top">Back to the beginning ↑</a>
 </footer>
 </body>
 </html>

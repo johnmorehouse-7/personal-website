@@ -172,3 +172,56 @@ figcaption, footer { font-size: .85em; color: var(--olive); padding-top: .5em }
   .landscape { mask-image: linear-gradient(to right, transparent 8%, black 14% 99%, transparent) }
   .actions { font-size: 1.65cqw; column-gap: 1.8cqw }
 }
+
+.paper-essay {
+  position: relative;
+  display: inline-block;
+  margin-top: .48em;
+  font-size: .88em;
+  text-decoration: none;
+}
+#writing-h { margin-bottom: .65em }
+.writing-label {
+  font: 600 clamp(12px,1vw,15px)/1.4 Inter, sans-serif;
+  text-transform: uppercase;
+  color: var(--olive);
+  letter-spacing: .13em;
+}
+.essays {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr));
+  gap: clamp(20px,2.3vw,36px);
+  margin: 1em 0 1.4em;
+  padding-bottom: 2em;
+  border-bottom: var(--line);
+}
+.essay, .essay:hover { display: block; text-decoration: none }
+.essay img { display: block; width: 100%; height: auto; aspect-ratio: 2/1; object-fit: cover }
+.essay h4 {
+  margin: .56em 0 .32em;
+  font: bold clamp(24px,2.2vw,35px)/1.06 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.essay p { color: #181b16; font-size: .94em; text-wrap: pretty }
+.essay time { display: block; color: var(--olive); margin-top: 1em; font-size: .85em }
+.essay-read { display: none }
+.essays li:only-child .essay-read { display: inline-block; margin-top: 1.2em; font-size: .94em }
+@media(min-width:761px) {
+  .essays li:only-child .essay { display: grid; grid-template-columns: 55% 1fr; align-items: center; gap: 4% }
+  .essays li:only-child h4 { font-size: clamp(32px,3.5vw,54px); margin-top: 0 }
+  .essays li:only-child p { max-width: 34ch; font-size: 1.05em }
+  .essays li:only-child time { margin: 0 0 .8em }
+}
+.essay:hover h4, .essay:focus-visible h4 { text-decoration: underline; text-decoration-thickness: 1px }
+@media(max-width:760px) {
+  .essays { grid-template-columns: 1fr; gap: 2em }
+  .essay h4 { font-size: clamp(26px,5.6vw,34px) }
+  .essay p { font-size: 1em }
+}
+.writing-deck { margin-top: .28em; font: italic clamp(19px,1.65vw,25px)/1.25 var(--serif); color: var(--ink); text-wrap: pretty }
+#writing .section__head a { white-space: nowrap }
+@media(max-width:760px) {
+  .substack-intro { width: 100%; margin-bottom: .5em }
+  #writing .section__head a { width: auto; order: 0; margin: 0 auto 0 0 }
+}

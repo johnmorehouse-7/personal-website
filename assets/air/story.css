@@ -52,9 +52,6 @@ article p,.intro p{max-width:44em}
 #year{position:absolute;top:3%;left:5%;font-size:min(10vw,13vh);color:var(--ink)}
 .fog{position:absolute;inset:0;background:linear-gradient(#f6e8cc00,#d3c5ac88 55%,#615340ba);transition:opacity .8s}
 .steps article{min-height:85svh;display:flex;flex-direction:column;justify-content:center;padding-block:60px}
-.chart{border-block:1px solid;padding:30px 0}
-.bar{background:var(--rust)}
-.barlist output{float:right}
 .note,figcaption,.clock .row,footer{font-size:clamp(14px,1.1vw,17px);line-height:1.55}
 figcaption,.note{margin-top:20px;color:var(--olive)}
 #ch6{padding:7vw 6vw;background:#eeeada}
@@ -70,10 +67,6 @@ figcaption,.note{margin-top:20px;color:var(--olive)}
 .stats div+div{border-left:1px solid #81907c}
 .stats div+div output{color:var(--rust)}
 .tabs{justify-content:start;gap:0;margin:28px 0}
-.barlist{position:relative}
-.barlist:after{content:"";height:100%;position:absolute;top:0;left:50%;border-left:2px dashed var(--ink)}
-.bar{height:20px;transition:width .5s;margin:8px 0 28px}
-#gas+.bar,#trends .bar{background:var(--olive)}
 .clock{padding-block:10px;min-width:0;max-width:660px;margin-inline:auto}
 #time{font-size:40px}
 .clock small{margin:0}
@@ -90,13 +83,23 @@ figcaption,.note{margin-top:20px;color:var(--olive)}
 #map path:hover,#map path.active{stroke:#101e1b;stroke-width:3}
 .key{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}
 .key span{width:50%;height:14px;background:linear-gradient(90deg,#103e32,#639680,#f4d687,#d37737,#8f2918)}
-footer{max-width:890px;margin:80px auto 0}
 .timeline p{border-top:var(--line);display:grid;grid-template-columns:23% 1fr;padding:24px 0}
 .timeline b{font:normal clamp(24px,2.5vw,38px) var(--serif);color:var(--rust)}
 .end{padding-top:5vw}
 .end img{margin-top:0}
-footer{padding:0 6vw 44px;max-width:1060px}
-footer .row{border-top:var(--line);margin-top:40px;padding-top:24px}
+main sup{margin-left:.2em;color:var(--rust);line-height:0}
+main sup a{scroll-margin-top:4em}
+footer{padding:clamp(48px,6vw,84px) 6vw;margin:auto;max-width:1040px;font-size:16px}
+footer h3{margin:22px 0 10px;line-height:1.1;text-wrap:balance}
+footer h3+p{margin:0;text-wrap:pretty}
+footer .research-links{margin:10px 0 28px}
+footer details{border-top:var(--line)}
+footer details:last-of-type{border-bottom:var(--line)}
+footer summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;line-height:1.4}
+footer summary:after{content:"+";font-size:19px}
+footer details[open] summary:after{content:"−"}
+footer details p{margin:4px 0 22px;scroll-margin-top:84px;text-wrap:pretty}
+footer .credits{margin:24px 0;font-size:14px;text-wrap:pretty}
 @media(max-width:850px),(max-height:720px){
   #current{display:none}
   .pair,.history,.journey{display:block}
@@ -130,7 +133,7 @@ footer .row{border-top:var(--line);margin-top:40px;padding-top:24px}
   h1{font-size:17vw;max-width:6em;line-height:.94;margin:.33em auto}
   .cover p{padding-inline:8vw}
   .panorama,.end img{width:175%;margin-left:-24%}
-  .barlist,#trends{font-size:15px}
+  #trends{font-size:15px}
   .stats{font-size:14px}
   .controls select{max-width:54%;min-width:0}
 }
@@ -336,3 +339,21 @@ footer .row{border-top:var(--line);margin-top:40px;padding-top:24px}
   .monitor figure,.explore figure{margin-top:32px}
   #peaks{font-size:21px}
 }
+
+.siting{border-top:var(--line);padding-top:24px}
+.siting h3{font-size:clamp(30px,2.65vw,46px);line-height:1.07;text-wrap:balance}
+.siting .tabs{margin:20px 0 26px}
+.fuel{--color:var(--rust)}
+.fuel.gas{--color:var(--olive);margin-top:22px}
+.fuel-title{display:flex;justify-content:space-between;align-items:baseline;font:clamp(22px,2vw,32px)/1.1 var(--serif);letter-spacing:-.03em}
+.fuel-title output{font:italic 1.4em var(--serif);color:var(--color)}
+.plant-field{position:relative;display:grid;grid-template-rows:repeat(5,1fr);grid-template-columns:repeat(20,1fr);grid-auto-flow:column;aspect-ratio:5/1;place-items:center;margin-top:10px}
+.plant-field:after{content:"";position:absolute;top:-3%;height:106%;left:var(--expected);border-left:2px dashed var(--ink);transition:left .6s}
+.plant-field i{width:62%;aspect-ratio:1;border-radius:50%;background:#dcd9c9;transition:background .35s}
+.plant-field .filled{background:var(--color)}
+.counting .filled{animation:tally .32s ease-out var(--delay) backwards}
+@keyframes tally{from{background:#dcd9c9;transform:scale(.65)}}
+.siting details{font-size:15px}
+.siting details p{margin-top:12px}
+@media(max-width:580px){.siting button{padding:9px 11px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.plant-field i,.plant-field:after{transition:none;animation:none}}
