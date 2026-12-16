@@ -1,8 +1,4 @@
 <section id="writing" class="section" data-reveal-group aria-labelledby="writing-h">
-  <header class="section__head" data-reveal>
-    <h2 id="writing-h" class="section__title">Writing</h2>
-  </header>
-  <p class="writing-intro" data-reveal>Essays and notes, published on my <a href="{{ site.Params.social.substack }}" target="_blank" rel="noopener">Substack</a>.</p>
   {{ $items := slice }}
   {{ with (try (resources.GetRemote "https://morehouses.substack.com/feed")) }}
     {{ with .Value }}
@@ -11,8 +7,16 @@
       {{ with $channel.item }}{{ $items = . }}{{ end }}
     {{ end }}
   {{ end }}
+  <header class="section__head">
+    <h2 id="writing-h">Writing</h2>
+    <a href="{{ site.Params.social.substack }}">All on Substack ↗</a>
+    <div class="post-controls" hidden>
+      <button type="button" aria-controls="posts" aria-label="Previous post">←</button>
+      <button type="button" aria-controls="posts" aria-label="Next post">→</button>
+    </div>
+  </header>
   {{ with $items }}
-  <ul class="posts">
+  <ul class="posts" id="posts" tabindex="0" aria-label="Latest Substack posts">
     {{ range first 6 . }}
     {{ $raw := .pubDate }}
     {{ $date := "" }}
@@ -20,14 +24,12 @@
       {{ $t := try (time.AsTime $raw) }}
       {{ if $t.Value }}{{ $date = $t.Value.Format "January 2, 2006" }}{{ end }}
     {{ end }}
-    <li class="post" data-reveal>
-      <a class="post__title" href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>
+    <li class="post">
       {{ with $date }}<span class="post__date">{{ . }}</span>{{ end }}
+      <a class="post__title" href="{{ .link }}" target="_blank" rel="noopener">{{ .title }}</a>
       <p class="post__desc">{{ .description | plainify | truncate 160 }}</p>
     </li>
     {{ end }}
   </ul>
-  {{ else }}
-  <a class="btn-ghost" data-reveal href="{{ site.Params.social.substack }}" target="_blank" rel="noopener">Read on Substack →</a>
   {{ end }}
 </section>
