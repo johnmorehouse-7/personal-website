@@ -1,10 +1,16 @@
 <section id="writing" class="section" data-reveal-group aria-labelledby="writing-h">
-  {{ $items := slice }}
-  {{ with (try (resources.GetRemote "https://morehouses.substack.com/feed")) }}
-    {{ with .Value }}
-      {{ $data := .Content | transform.Unmarshal }}
-      {{ $channel := or $data.channel $data }}
-      {{ with $channel.item }}{{ $items = . }}{{ end }}
+  {{/* Keep a snapshot for builds where Substack blocks the feed or returns HTML. */}}
+  {{ $items := site.Data.writing }}
+  {{ $feed := try (resources.GetRemote "https://morehouses.substack.com/feed") }}
+  {{ with $feed.Value }}
+    {{ $parsed := try (transform.Unmarshal .Content) }}
+    {{ with $parsed.Value }}
+      {{ if reflect.IsMap . }}
+        {{ $channel := or .channel . }}
+        {{ with $channel.item }}
+          {{ if reflect.IsSlice . }}{{ $items = . }}{{ end }}
+        {{ end }}
+      {{ end }}
     {{ end }}
   {{ end }}
   <header class="section__head">
