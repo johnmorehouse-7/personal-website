@@ -1,19 +1,6 @@
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const toggle = document.querySelector("#toggle-research");
-  if (toggle) {
-    const showResearch = (all) => {
-      document.querySelectorAll("[data-extra]").forEach(row => row.hidden = !all);
-      document.querySelector("#research-h").textContent = all ? "Research" : "Selected research";
-      toggle.textContent = all ? "Show selected ↑" : "All research →";
-      toggle.setAttribute("aria-expanded", String(all));
-    };
-    toggle.hidden = false;
-    showResearch(false);
-    toggle.addEventListener("click", () => showResearch(toggle.getAttribute("aria-expanded") !== "true"));
-  }
-
   const posts = document.querySelector("#posts");
   if (posts) {
     const controls = document.querySelector(".post-controls");

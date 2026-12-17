@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#f8f1e3">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ range slice "inter-400" "space-grotesk-700" }}{{ with resources.Get (printf "fonts/%s.woff2" .) }}
+<link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
+{{ end }}{{ end }}
+<title>{{ .Title }} · John Morehouse</title>
+<meta name="description" content="{{ .Description }}">
+{{ $lot := (resources.Get "homes/lot.png").Process "webp q89" }}
+{{ $built := (resources.Get "homes/built.png").Process "webp q89" }}
+<meta property="og:image" content="{{ $lot.Permalink }}">
+{{ with resources.Get "homes/story.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ with resources.Get "homes/story.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body id="top">
+<header>
+<a class="brand" href="/"><svg viewBox="0 0 44 34" width="38" aria-hidden="true"><path d="M1 22h42M4 27h36M10 32h24M11 19a11 11 0 0 1 22 0M22 0v5M8 6l4 4M36 6l-4 4M2 15l5 1m30 0 5-1" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>John Morehouse</a>
+<span id="current">Visual essay</span>
+<details id="menu"><summary>Contents</summary><nav>
+{{ range $i,$name := slice "The empty lot" "California’s housing dilemma" "One household, two addresses" "Climate and electricity" "What if California made room?" "The national impact" }}
+<a href="#part{{ add 1 $i }}">0{{ add 1 $i }} &nbsp; {{ $name }}</a>
+{{ end }}
+<a href="#hillside">Back on the hillside</a>
+<a href="#part7">07 &nbsp; Sources &amp; methods</a>
+</nav></details><i id="progress"></i>
+</header>
+<main>
+<div class="hero">
+<div class="mast">
+<small>California &nbsp; / &nbsp; Land use &amp; energy</small>
+<h1>The Carbon <br>Footprint<br><em>of Zoning</em></h1>
+<p>When California says no to housing, where do the emissions go?</p>
+<div class="byline">Based on research by<br><a href="#part7">Mark Colas &amp; John M. Morehouse</a></div>
+<a href="#part1" class="read">Read the story <span>↓</span></a>
+</div>
+<div class="cover-print"><img src="{{ $lot.RelPermalink }}" width="{{ $lot.Width }}" height="{{ $lot.Height }}" fetchpriority="high" alt="A California hillside neighborhood overlooking the Pacific, with a vacant lot between the houses."></div>
+</div>
+<section id="part1" class="opening">
+<article>
+<small>01 &nbsp; / &nbsp; A public hearing</small>
+<h2>The empty lot</h2>
+<p>Imagine a developer proposes apartments on that empty hillside lot. At the public hearing, neighbors want to know how tall the building will be, whose view it will block and how much traffic it will bring.</p>
+<p>One family is missing from the room.</p>
+<p>They’ve been looking for an apartment in the neighborhood for months. So far, everything they’ve seen is out of their price range.</p>
+</article>
+</section>
+<section id="part2" class="zoning">
+<div class="locator">
+<article>
+<small>02 &nbsp; / &nbsp; Land use</small>
+<h2>California’s housing dilemma</h2>
+<p>Part of the reason housing is so expensive in California is that it’s exceptionally difficult to build more of it.</p>
+<p>California has some of the most restrictive land-use regulations in the country. On the index we used, Los Angeles ranked in the 78th percentile and San Francisco in the 86th.</p>
+<p>When construction falls behind demand, rents rise. Some families move farther from their jobs. Others leave the state altogether.</p>
+<p>Where they end up has consequences for the climate.</p>
+<p>Along much of the California coast, households can go weeks without turning on the heat or the air conditioning. Mild weather and a relatively clean power grid help keep home energy emissions low.</p>
+<p>Of the 70 metropolitan areas we studied, five of the six with the lowest residential carbon emissions per household were in California.</p>
+</article>
+<figure>
+<svg viewBox="-71 163 323 249" role="img" aria-label="The five low-emitting California metros were Sacramento in the north and Oxnard, Los Angeles, Riverside and San Diego in the south.">
+<path transform="rotate(-15.789 90 285)" fill="#b9c9ac" stroke="#49756b" d="{{ index (index (readFile "static/air/states.json" | transform.Unmarshal) "06") 1 }}"/>
+<path fill="none" stroke="currentColor" stroke-width=".8" d="M47.2 258.6H97L137 218H150M90.8 357.5L73 340H16M108.3 360.9L87 378H16M124.1 361.6L151 335H185M130.1 390.1H185"/>
+<g transform="rotate(-15.789 90 285)" fill="#b84318" stroke="#fff2dc" stroke-width="1.3">
+<circle cx="56" cy="248" r="4"/><circle cx="71" cy="355" r="4"/><circle cx="87" cy="363" r="4"/><circle cx="102" cy="368" r="4"/><circle cx="100" cy="397" r="4"/>
+</g>
+<g fill="currentColor" font-family="Inter, sans-serif" font-size="11">
+<text x="154" y="222">Sacramento</text><text x="12" y="344" text-anchor="end">Oxnard</text><text x="12" y="382" text-anchor="end">Los Angeles</text><text x="189" y="339">Riverside</text><text x="189" y="394">San Diego</text>
+<text transform="translate(-39 266) rotate(39)" font-family="Georgia,serif" font-style="italic" fill="#477072">Pacific Ocean</text>
+</g></svg>
+<figcaption>Among the six metros with the lowest estimated home energy emissions per household in 2017, Honolulu was the only one outside California.</figcaption>
+</figure>
+</div>
+<div class="history">
+<h3>Who decides what gets built?</h3>
+<p>Could the city reserve that hillside lot for a single house? For much of the past century, local zoning settled the question. California lawmakers have gradually taken a larger role.</p>
+<ol>
+<li><time>1916</time><b>One house per lot</b>Berkeley creates <a href="https://belonging.berkeley.edu/sites/default/files/ARCHIVE/Menendian%20%5B07_29%5D.pdf#page=19">single-family districts</a>, keeping apartments out of parts of the city.</li>
+<li><time>1969</time><b>A state mandate</b>California requires cities and counties to <a href="https://www.hcd.ca.gov/housing-element">plan for housing</a> for residents at all income levels.</li>
+<li><time>2020</time><b>A zoning fight</b>The state Senate defeats <a href="https://www.latimes.com/california/story/2020-01-29/high-profile-california-housing-bill-to-allow-mid-rise-apartments-near-transit-falls-short">SB 50</a>, a proposal to allow more homes near jobs and transit.</li>
+<li><time>2021</time><b>Two homes on one lot</b>California passes <a href="https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/housing-law-fact-sheets.pdf#page=48">SB 9</a>, allowing duplexes on qualifying single-family lots.</li>
+<li><time>2025</time><b>Homes near transit</b>California enacts <a href="https://www.hcd.ca.gov/planning-and-research/sb79-tod">SB 79</a>, allowing qualifying housing projects near certain transit stops starting in July 2026.</li>
+</ol>
+</div>
+
+<div class="coast"><img src="{{ $built.RelPermalink }}" width="{{ $built.Width }}" height="{{ $built.Height }}" loading="lazy" alt="A courtyard apartment building now fills the vacant lot on the California hillside."></div>
+</section>
+<section id="part3">
+<article>
+<small>03 &nbsp; / &nbsp; Household emissions</small>
+<h2>One household,<br>two addresses</h2>
+<p>Suppose Los Angeles approves the apartments on the hillside. For the first time in months, the family finds a place in the neighborhood they can afford.</p>
+<p>What if the project falls through and they settle in Oklahoma City instead? How much more CO₂ would they generate in a year of heating, cooling and powering their home?<sup><a id="travelRef" href="#travelNote" aria-label="Footnote 1, driving and construction">1</a></sup></p>
+</article>
+<figure class="bill">
+<small>Compare home energy emissions &nbsp; · &nbsp; 2017</small>
+<div class="meters">
+{{ range $i := slice 0 1 }}
+<select id="city{{ $i }}" aria-label="City {{ add 1 $i }}"></select>
+{{ end }}
+</div>
+<div id="comparison" aria-live="polite"><strong id="ratio"></strong><p id="difference"></p></div>
+<div id="calendar" aria-hidden="true">
+{{ range $i := slice 0 1 }}
+<div class="monthRow"><div class="line"><span></span><b></b></div><div class="months"></div></div>
+{{ end }}
+</div>
+<figcaption id="monthNote">Each mark represents one month at the city’s estimated average emissions rate. We compared households with the same demographic profile. The figures exclude driving and construction.</figcaption>
+<details class="fuelTable">
+<summary>See annual emissions by fuel</summary>
+<table>
+<caption>Estimated pounds of CO₂ per household per year</caption>
+<thead><tr><th scope="col">Source</th><th scope="col" id="name0"></th><th scope="col" id="name1"></th></tr></thead>
+<tbody>
+{{ range $i,$label := slice "Electricity" "Natural gas" "Fuel oil" }}
+<tr><th scope="row">{{ $label }}</th><td id="a{{ $i }}"></td><td id="b{{ $i }}"></td></tr>
+{{ end }}
+<tr><th scope="row">Total</th><td id="total0"></td><td id="total1"></td></tr>
+</tbody></table>
+<figcaption>These 18 metro areas appear in <a href="#part7">Table 1</a> of the study. Totals may differ slightly from the sum of the rows because of rounding.</figcaption>
+</details>
+</figure>
+</section>
+<section id="part4" class="night">
+<article class="weatherStory">
+<small>04 &nbsp; / &nbsp; Climate and electricity</small>
+<h2>Hotter days,<br>different grids</h2>
+<p>Why would the same family produce more than twice as much CO₂ at home in Oklahoma City as in Los Angeles? Think about what happens when they set the thermostat to 72°F.</p>
+<p>In July, the average daily high at Los Angeles International Airport is 75°F. At Oklahoma City’s airport it’s 93°F. Keeping the house at 72°F takes a lot more work on a 93-degree day.</p>
+<p>We estimated that the Oklahoma City household used <strong>82% more electricity</strong>. Generating it released nearly three times as much CO₂. The extra hours of air conditioning alone can’t explain that gap.</p>
+</article>
+<div class="power">
+<div class="meters">
+<label><span>First city</span><select id="baseGrid" aria-label="First city"></select></label>
+<label><span>Second city</span><select id="otherGrid" aria-label="Second city"></select></label>
+</div>
+<figure id="weatherView">
+<div class="climate" aria-live="polite">
+<small id="monthTitle"></small>
+<div id="readings"><strong></strong><strong></strong></div>
+</div>
+<svg id="seasons" viewBox="-48 0 648 182" role="img">
+<g id="temperatures"></g>
+<g id="curves"></g>
+<g id="markers"></g>
+</svg>
+<div id="weatherMonths" role="group" aria-label="Month for average daily high"></div>
+<figcaption>Average daily highs by month · NOAA, 1991–2020</figcaption>
+</figure>
+<figure id="mixView">
+<small>Share of electricity generated by source · 2017</small>
+<div id="mixKey"></div>
+<div id="mix"></div>
+<div id="mixMonths" role="group" aria-label="Month for both generation charts"></div>
+<figcaption id="mixNote" aria-live="polite">Select a month to compare both states.</figcaption>
+</figure>
+</div>
+<article id="gridStory">
+<h3>What’s powering the air conditioner?</h3>
+<p>It matters what’s burning at the other end of the wire. In 2017, coal supplied nearly a quarter of the electricity generated in Oklahoma and less than 1% in California. The mix shifted with the seasons, too. In Oklahoma, renewables supplied 47% of generation in March but just 17% in August.</p>
+<p>Power plants can serve homes across state lines. To estimate emissions, we looked at the regional grids supplying each city.</p>
+<p><button id="houstonPair">Compare Houston and Oklahoma City</button>. Their July highs are within two degrees of each other. We estimated nearly identical annual electricity use, yet generating it released <strong>27% more CO₂</strong> for the Oklahoma City household.</p>
+</article>
+<details class="fuelTable">
+<summary>Household electricity and data sources</summary>
+<table><caption>2017 estimates per household · <a href="#part7">Table 1</a></caption>
+<thead><tr><th>City</th><th>Use (MWh)</th><th>CO₂ (lb)</th></tr></thead>
+<tbody id="gridData"></tbody></table>
+<figcaption id="gridNote"></figcaption>
+<figcaption>Average daily highs by month from NOAA’s 1991–2020 climate normals. Each city uses one station, so temperatures can vary across the metro area. <span id="stations"></span></figcaption>
+<figcaption>Monthly shares use the 2017 final series from <a href="https://www.eia.gov/electricity/data/state/index.php">EIA net generation</a> across all producers, excluding pumped storage. Renewables include wind, solar, hydro, geothermal and biomass. Other includes nuclear, oil and remaining sources. Shares are rounded. The paper uses regional grid emissions factors. Electricity can cross state lines, so a state’s generation mix alone cannot tell us the emissions from powering a particular home.</figcaption>
+</details>
+</section>
+<p class="night climateTakeaway">The same family, living in a different city, can leave a very different carbon footprint.</p>
+<section id="part5" class="reverse">
+<article>
+<small>05 &nbsp; / &nbsp; Where people live</small>
+<h2>What if California made room?</h2>
+<p>So far, we’ve picked two addresses for one family. If California allowed more housing, how many families would actually choose to live there?</p>
+<p>A lower rent in Los Angeles might tip the balance for someone weighing two job offers. For someone else, living near family might matter more. When a tenant moves out, the landlord has to decide what rent to ask.</p>
+<p>Mark Colas and I built a model to see how those decisions add up. We compared two versions of the US with the same population. In one, we kept the rules in place during our study. In the other, we eased land-use restrictions in California cities to a level typical of urban America.</p>
+<p>In the long run, average rents in California cities fell <strong>4.8%</strong> in our simulation. Even a renter in Chicago who never considered moving west could benefit. With less competition for homes in the Midwest, rents there fell <strong>0.7%</strong> on average.</p>
+</article>
+<figure class="population">
+<small>Residents of California cities per 1,000 people in the US</small>
+<div class="portraits">
+{{ range $i,$label := slice "Study baseline" "Looser zoning" }}
+<div>{{ $label }}<strong>{{ if $i }}110{{ else }}91{{ end }}</strong>
+<svg viewBox="0 0 200 308" aria-hidden="true">
+<defs><g id="resident{{ $i }}"><circle cx="10" cy="5" r="4.1"/><path d="M3 19v-4q0-5 7-5t7 5v4h-3l-1 7H7l-1-7Z"/></g></defs>
+{{ range $n := seq 0 109 }}
+<use href="#resident{{ $i }}" x="{{ mul (mod $n 10) 20 }}" y="{{ mul (div $n 10) 28 }}"{{ if ge $n 91 }} class="{{ if $i }}gain{{ else }}vacancy{{ end }}" style="--n:{{ sub $n 91 }}"{{ end }}/>
+{{ end }}
+</svg>
+</div>
+{{ end }}
+</div>
+<figcaption>Under looser zoning, <strong>19 more people</strong> out of every 1,000 lived in California cities in our simulation. Each figure represents one person.</figcaption>
+<details class="fuelTable"><summary>See population and rent changes by region</summary>
+<table><caption>Change from each region’s baseline</caption>
+<thead><tr><th scope="col">Region</th><th scope="col">Population</th><th scope="col">Average rent</th></tr></thead>
+<tbody>
+<tr><th scope="row">California cities</th><td>+20.5%</td><td>−4.8%</td></tr>
+<tr><th scope="row">Other West</th><td>−3.1%</td><td>−1.2%</td></tr>
+<tr><th scope="row">Midwest</th><td>−1.9%</td><td>−0.7%</td></tr>
+<tr><th scope="row">South</th><td>−2.0%</td><td>−0.7%</td></tr>
+<tr><th scope="row">Northeast</th><td>−1.7%</td><td>−0.8%</td></tr>
+</tbody></table>
+<figcaption>Population shares in the graphic are rounded to the nearest person per 1,000. The table uses the percentage changes reported in <a href="#part7">Table 5</a>.</figcaption>
+</details>
+</figure>
+</section>
+<section id="part6" class="impact">
+<div class="scales">
+<small>06 &nbsp; / &nbsp; The national impact</small>
+<h2>California grows. America emits less.</h2>
+<p>With more people living in California, the state’s homes used more energy. But those families would have used energy somewhere else. Across the country, households used less electricity on average and drew more of it from cleaner grids.</p>
+<div class="spread">
+<div><h3>California cities</h3><strong>+20.5%</strong>Population</div>
+<div><h3>United States</h3><strong>−0.6%</strong>Home energy CO₂<sup><a id="gridRef" href="#gridFootnote" aria-label="Footnote 2, changes to electricity grids">2</a></sup></div>
+</div>
+<p>Six-tenths of a percent is a modest reduction. In our simulation, it happened without asking anyone to replace a furnace, install solar panels or buy a more efficient refrigerator. We changed how much housing California cities allowed.</p>
+</div>
+<div class="payoff">
+<div>
+<h3>A weekend’s worth of emissions</h3>
+<p>Imagine every home in America running from late Friday afternoon through Sunday night without releasing any CO₂. That’s roughly the scale of the annual savings.</p>
+<p class="valuation">We estimate the value of the avoided climate damage at <strong>$310 million a year</strong>.<sup><a id="airRef" href="#airNote" aria-label="Footnote 3, local air quality">3</a></sup></p>
+</div>
+<figure class="weekend">
+<small>Annual savings in US home energy emissions</small>
+<strong>56 <em>hours</em></strong>
+{{ range $day := slice "Friday" "Saturday" "Sunday" }}
+<div class="hours" aria-hidden="true"><span>{{ $day }}</span>{{ range $hour := seq 24 }}<i{{ if and (eq $day "Friday") (le $hour 16) }} class="off"{{ end }}></i>{{ end }}</div>
+{{ end }}
+<figcaption>Each rust-colored mark represents one hour at the average US home energy emissions rate. The annual reduction was about 0.634%, rounded to 0.6% above.</figcaption>
+<details class="fuelTable"><summary>How we calculated the weekend</summary>
+<p>In <a href="#part7">Table 4</a>, annual home energy emissions fell from 26,664 to 26,495 pounds of CO₂ per household. That’s 169 pounds saved. We converted that share of a year’s emissions into hours.</p>
+<p class="equation"><span>169 ÷ 26,664 × 8,760 hours</span> <strong>≈ 55.5 hours</strong></p>
+<p>Rounded to 56 hours, that’s eight hours on Friday and 24 each on Saturday and Sunday. The savings occur throughout the year.</p></details>
+</figure>
+</div>
+</section>
+<section id="hillside" aria-label="Back on the hillside">
+<div class="coda">
+<div class="horizon" aria-hidden="true"><svg viewBox="0 0 44 34" width="38" aria-hidden="true"><path d="M1 22h42M4 27h36M10 32h24M11 19a11 11 0 0 1 22 0M22 0v5M8 6l4 4M36 6l-4 4M2 15l5 1m30 0 5-1" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></div>
+<p>Back on the California hillside, the city turns down the apartments. The neighbors keep their view. The lot stays empty.</p>
+<p>The family finds a home somewhere else.</p>
+<p class="echo">On a hot summer afternoon, they turn on the air conditioning.</p>
+</div>
+</section>
+</main>
+<footer id="part7">
+<small id="part8">07 &nbsp; / &nbsp; Sources &amp; methods</small>
+<h3><a href="https://onlinelibrary.wiley.com/doi/full/10.3982/QE1544">The environmental cost of land-use restrictions ↗</a></h3>
+<p>Mark Colas and John M. Morehouse · <i>Quantitative Economics</i>, 2022</p>
+<details><summary>What goes into the city comparison?</summary>
+<p>Table 1 shows 18 of the 70 metro areas we studied. We selected the six with the lowest estimated home energy emissions per household, six near the middle and the six with the highest. We used 2017 data and held household demographic characteristics at their sample averages.</p>
+<p>We counted CO₂ from electricity, natural gas and fuel oil used at home. We excluded travel, construction and other consumption. The figures describe the study period and may differ from what a household would emit today.</p>
+</details>
+<details><summary>What changes in the housing experiment?</summary>
+<p>We set land-use restrictions in California cities to the level faced by the median US urban household. Households chose where to live, and wages and rents adjusted. The results describe a long-run adjustment. The model doesn’t predict how quickly builders would add homes or how soon families would move. The scenario goes beyond the individual bills in the timeline.</p>
+<p>Table 4 reports national emissions, Table 5 covers regional population and rent changes, and Table 6 shows pollution exposure. Electricity accounted for about 70% of the reduction in CO₂. The dollar estimate covers avoided climate damage only.</p>
+</details>
+<details><summary>What about driving?¹</summary>
+<p id="travelNote">A move can shorten a commute or put a family farther from work. We counted the energy used at home. Emissions from travel and from building the home fall outside the comparison. <a href="#travelRef">Back to the city comparison ↑</a></p>
+</details>
+<details><summary>Would the results look different today?²</summary>
+<p id="gridFootnote">They could. The estimate reflects the power plants operating during the study period. In Section 8.4 of the paper, we found that newer plants in the western US emitted less CO₂ per megawatt-hour than older ones. How much a move saves today depends in part on how the grids at both ends of the move have changed. <a href="#gridRef">Back to the national estimate ↑</a></p>
+</details>
+<details class="tradeoff"><summary>What happened to local air quality?³</summary>
+<p id="airNote">Average exposure to fine particle pollution rose slightly in our simulation. More people lived in areas with higher concentrations, including parts of Southern California. The $310 million estimate covers climate benefits only. <a href="#airRef">Back to the climate estimate ↑</a></p>
+</details>
+<p class="credits">Visual essay by John Morehouse and ChatGPT. The coastal prints are illustrations generated for this essay. California outline from <a href="https://github.com/topojson/us-atlas">US Atlas</a>.</p>
+<a href="#top">Back to the beginning ↑</a>
+</footer>
+</body></html>
