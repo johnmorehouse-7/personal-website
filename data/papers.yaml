@@ -3,6 +3,20 @@
 # Slide decks mapped from each deck's title slide.
 
 - order: 1
+  status: "Working paper"
+  new: true
+  year: ""
+  venue: ""
+  title: "Labor Market Power and Spatial Policies"
+  summary: "As more workers switched industries and more firms opened locally, the gap between pay and the value workers produced narrowed."
+  abstract: "Spatial models often assume competitive labor markets. However, place-based policies may interact with local monopsony. We build a spatial model with labor market power and estimate it using four decades of U.S. data. We estimate falling wage markdowns, driven by increased job-switching across industries and growth in the number of local firms. Raising housing supply elasticities in large productive locations increases welfare but has little impact on monopsony, producing aggregate outcomes similar to a competitive model. In contrast, migration subsidies reduce markdowns by increasing labor supply elasticities, yielding different welfare effects from the standard model without monopsony."
+  coauthors:
+    - { name: "Claudio Luccioletti", url: "https://claudioluccioletti.com/" }
+    - { name: "Sophie Mathes", url: "https://sophie-mathes.com/" }
+  links:
+    - { label: "Draft", url: "https://cdn.sanity.io/files/l721pa75/production/739e6042ceb1106875345076bcdb1e10395e9fd6.pdf" }
+
+- order: 2
   essay: "clean-air-act"
   status: "Published"
   year: "2025"
@@ -16,7 +30,7 @@
     - { label: "Journal", url: "https://www.journals.uchicago.edu/doi/10.1086/740146" }
     - { label: "Slides", url: "/files/slides/osweet.pdf" }
 
-- order: 2
+- order: 3
   essay: "homes"
   status: "Published"
   year: "2022"
@@ -30,19 +44,6 @@
     - { label: "Journal", url: "https://onlinelibrary.wiley.com/doi/10.3982/QE1544" }
     - { label: "Minneapolis Fed coverage", url: "https://www.minneapolisfed.org/article/2020/california-green-rush" }
     - { label: "Slides", url: "/files/slides/aere_pres.pdf" }
-
-- order: 3
-  status: "Working paper"
-  year: ""
-  venue: ""
-  title: "Labor Market Power and Spatial Policies"
-  summary: "As more workers switched industries and more firms opened locally, the gap between pay and the value workers produced narrowed."
-  abstract: "Spatial models often assume competitive labor markets. However, place-based policies may interact with local monopsony. We build a spatial model with labor market power and estimate it using four decades of U.S. data. We estimate falling wage markdowns, driven by increased job-switching across industries and growth in the number of local firms. Raising housing supply elasticities in large productive locations increases welfare but has little impact on monopsony, producing aggregate outcomes similar to a competitive model. In contrast, migration subsidies reduce markdowns by increasing labor supply elasticities, yielding different welfare effects from the standard model without monopsony."
-  coauthors:
-    - { name: "Claudio Luccioletti", url: "https://claudioluccioletti.com/" }
-    - { name: "Sophie Mathes", url: "https://sophie-mathes.com/" }
-  links:
-    - { label: "Draft", url: "https://cdn.sanity.io/files/l721pa75/production/739e6042ceb1106875345076bcdb1e10395e9fd6.pdf" }
 
 - order: 4
   status: "Working paper"

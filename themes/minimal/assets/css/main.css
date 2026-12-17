@@ -237,3 +237,4 @@ figcaption, footer { font-size: .85em; color: var(--olive); padding-top: .5em }
 }
 #papers:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px }
 #papers > .paper:last-of-type { padding-bottom: 3em }
+.new-tag { display: inline-block; margin-top: .3em; padding: .05em .5em; background: #a23e18; color: var(--paper); font-size: .78em; letter-spacing: .08em; text-transform: uppercase; border-radius: 2px }
