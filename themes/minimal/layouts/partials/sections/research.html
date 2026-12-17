@@ -1,13 +1,12 @@
 <section id="research" class="section" data-reveal-group aria-labelledby="research-h">
   <header class="section__head" data-reveal>
     <h2 id="research-h">Research</h2>
-    <button id="toggle-research" aria-controls="papers" aria-expanded="true" hidden>All research →</button>
   </header>
-  <div id="papers">
+  <div id="papers" tabindex="0" role="region" aria-label="Research papers, scrollable">
     {{ range $i, $paper := sort site.Data.papers "order" }}
     {{ $essay := false }}
     {{ with .essay }}{{ $essay = site.GetPage . }}{{ end }}
-    <article class="paper" {{ if ge $i 2 }}data-extra{{ end }}>
+    <article class="paper">
       <span class="year">{{ .year | default "Working paper" }}</span>
       <div>
         <h3><button data-paper-open="paper-{{ .order }}" aria-haspopup="dialog">{{ .title }}</button></h3>

@@ -17,6 +17,7 @@
     - { label: "Slides", url: "/files/slides/osweet.pdf" }
 
 - order: 2
+  essay: "homes"
   status: "Published"
   year: "2022"
   venue: "Quantitative Economics, 13(1): 179–223"

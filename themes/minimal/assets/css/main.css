@@ -161,7 +161,6 @@ figcaption, footer { font-size: .85em; color: var(--olive); padding-top: .5em }
   .year { grid-column: 1/-1; font-size: .9em }
   .photostrip { grid-template-columns: repeat(2,1fr) }
   .section__head { flex-wrap: wrap; gap: .5em }
-  #toggle-research { font-size: .85em }
   dialog { padding: 2.2em 1em 1em }
 }
 @media(max-width: 380px) {
@@ -225,3 +224,16 @@ figcaption, footer { font-size: .85em; color: var(--olive); padding-top: .5em }
   .substack-intro { width: 100%; margin-bottom: .5em }
   #writing .section__head a { width: auto; order: 0; margin: 0 auto 0 0 }
 }
+
+#papers {
+  max-height: min(68vh, 34em);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--olive) transparent;
+  padding-right: .6em;
+  border-bottom: var(--line);
+  mask-image: linear-gradient(to bottom, black calc(100% - 3em), transparent);
+}
+#papers:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px }
+#papers > .paper:last-of-type { padding-bottom: 3em }

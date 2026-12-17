@@ -1,0 +1,28 @@
+<svg viewBox="0 0 640 300" id="wires" role="img" aria-label="An illuminated house connected by power lines to a generating station.">
+<defs>
+<radialGradient id="glow"><stop stop-color="#ffca56"/><stop stop-color="#ffca56" offset="1" stop-opacity="0"/></radialGradient>
+<g id="tower" fill="none" stroke="#b4cabc" stroke-width="3">
+<path d="M-40 0L0-168 40 0M-48-112H48L0-152-48-112M-38-136H38L0-171-38-136M-15-106L24-68-32-27H32L-24-68 15-106"/>
+</g>
+</defs>
+<circle cx="571" cy="66" r="23" fill="#fff0c4"/>
+<g fill="#f6dfab"><circle cx="412" cy="34" r="2"/><circle cx="378" cy="86" r="2"/><circle cx="298" cy="18" r="2"/><circle cx="458" cy="91" r="2"/><circle cx="220" cy="63" r="2"/><circle cx="531" cy="35" r="2"/></g>
+<path fill="#315964" d="M0 211l64-39 60 37 81-37 30 19 84-23 63 28 67-14 74-59 61 22 56-31v167H0"/>
+<path fill="#1c464d" d="M0 272l174-48 69 28 93-38 87 26 132-53 85 19v82H0"/>
+<g id="smoke" fill="#e0b678">
+{{ range $i := seq 0 13 }}<circle cx="84" cy="127" r="13" style="animation-delay:-{{ mul $i 250 }}ms"/>{{ end }}
+</g>
+<path fill="#c05429" d="M60 239l14-111h20l9 111"/>
+<path stroke="#f6dda8" stroke-width="10" d="M72 146h24m-27 27h29"/>
+<path fill="#ff9560" d="M16 282v-63l52-26v26l51-26v26l50-26v89Z"/>
+<path stroke="#5d3f30" stroke-width="19" stroke-dasharray="8 6" d="M29 241h130"/>
+<use href="#tower" x="300" y="281"/>
+<path stroke="#b4cabc" stroke-width="2" d="M138 210Q177 240 262 145M338 145Q449 201 512 191" fill="none"/>
+<path id="currentWire" d="M140 209Q186 256 252 169H348Q402 222 511 217" stroke="#ffd06f" fill="none" stroke-width="4" stroke-dasharray="10 18"/>
+<circle cx="543" cy="235" r="90" fill="url(#glow)" opacity=".5"/>
+<path d="M478 280v-72l65-46 65 46v72Z" fill="#efddb0"/>
+<path d="M462 212l81-57 81 57" stroke="#bd5b33" stroke-width="12" fill="none"/>
+<rect x="495" y="221" width="95" height="36" fill="#ffc752" stroke="#3d4532" stroke-width="4"/>
+<path stroke="#3d4532" stroke-width="4" d="M495 239h95m-72-18v36m49-36v36m-24-36v36"/>
+<path stroke="#789890" stroke-width="4" d="M0 283H640"/>
+</svg>

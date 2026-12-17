@@ -1,0 +1,48 @@
+<svg viewBox="0 0 660 336" id="street" role="img" aria-label="Three homes overlooking the ocean. Add an upstairs home to each lot using the buttons below.">
+<defs>
+<pattern id="shingles" width="9" height="6" patternUnits="userSpaceOnUse"><path d="M1 0v5h8" stroke="#942e16" stroke-width="1" fill="none"/></pattern>
+<path id="roofline" d="M-92 0l32-34H59L92 0Z"/>
+<g id="tilesRoof"><use href="#roofline" fill="#ed5228"/><use href="#roofline" fill="url(#shingles)"/><path d="M-92 0H92" stroke="#85351e" stroke-width="5"/></g>
+<g id="pane"><rect width="24" height="33" fill="#163769"/><path d="M12 0v33M0 16h24" stroke="#e1be81" stroke-width="2"/><path d="M-4 35h32" stroke="#b55832" stroke-width="5"/></g>
+<g id="palm">
+<path fill="#674330" d="M-6 0Q6-90-1-163Q14-71 4 0Z"/>
+<path fill="#144664" d="M0-151q-21-44-52-14 28-7 46 16-36-18-43 17 19-17 40-15-27 7-16 42 6-25 26-41 25 14 20 39 23-30-15-40 23-6 46 13-6-31-45-17 18-19 42-16-21-22-45 11 10-28 1-36-15 14-5 41Z"/>
+</g>
+<g id="casita">
+<rect x="-78" width="156" height="82" fill="#ffedc6"/>
+<path d="M-78 0H78v17L-78 8Z" fill="#c59154"/>
+<path d="M56 0h22v82H56Z" fill="#ebc48e"/>
+<use href="#pane" x="-59" y="23"/><use href="#pane" x="27" y="23"/>
+<path d="M-16 82V36a16 16 0 0 1 32 0v46" fill="#19365f"/>
+<path d="M-12 82V42h24v40" fill="#3476ab"/>
+<circle cx="7" cy="64" r="2" fill="#fca835"/>
+</g>
+<g id="bush"><path d="M0 0q-15-13 4-18-5-25 19-15 12-13 18 8 22-3 12 25" fill="#1b4f63"/><path d="M9-4l7-18 6 17 16-21-5 21" fill="#71803b"/><g fill="#eb802e"><circle cx="7" cy="-16" r="4"/><circle cx="26" cy="-24" r="4"/><circle cx="47" cy="-12" r="5"/></g></g>
+</defs>
+<rect width="660" height="300" fill="#add9f1"/>
+<circle cx="110" cy="83" r="55" fill="#ff7d31"/>
+<path d="M0 135h660v150H0Z" fill="#3279aa"/>
+<path d="M0 150h178m-97 8h56m-70 8h90m-55 10h14M222 138h48" stroke="#ffe4a8" stroke-width="3"/>
+<path d="M198 138L352 86l37 13 135-62 29 12L660 18V145Z" fill="#f29a53"/>
+<path d="M255 151L455 89l37 3 67-27 101 21v100Z" fill="#a78168"/>
+<path d="M0 181Q98 233 305 143T660 103V293H0" fill="#466e76"/>
+<path fill="#ffc870" d="M0 222l660-48v116H0Z"/>
+<path fill="#172e54" d="M0 294h660v42H0Z"/><path stroke="#edce96" stroke-width="3" stroke-dasharray="28 20" d="M0 316H660"/>
+<use href="#palm" transform="translate(440 246) scale(1.23)"/>
+<use href="#palm" transform="translate(228 260) scale(.95)"/>
+{{ range $i,$x := slice 111 330 549 }}
+<g transform="translate({{ $x }} 202)">
+<use href="#casita"/>
+<g class="upper" id="unit{{ $i }}">
+<use href="#casita" y="-82"/>
+<path d="M-83-3H83M-80-24H80" stroke="#204639" stroke-width="4"/>
+<path d="M-76-23H82" stroke="#204639" stroke-width="20" stroke-dasharray="2 8" transform="translate(0 10)"/>
+</g>
+<g class="rooftop"><use href="#tilesRoof"/></g>
+<use href="#bush" x="-97" y="84"/><use href="#bush" x="34" y="84"/>
+<path d="M-18 84h36l8 9h-52Z" fill="#e6bf79"/>
+</g>
+{{ end }}
+<use href="#palm" transform="translate(14 290) scale(1.36)"/>
+<use href="#palm" transform="translate(639 288) scale(1.28)"/>
+</svg>
