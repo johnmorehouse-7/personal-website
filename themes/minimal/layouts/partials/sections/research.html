@@ -7,18 +7,18 @@
     {{ $essay := false }}
     {{ with .essay }}{{ $essay = site.GetPage . }}{{ end }}
     <article class="paper">
-      <span class="year">{{ .year | default "Working paper" }}{{ if .new }} <b class="new-tag">New</b>{{ end }}</span>
+      <span class="year">{{ .year | default "Working paper" }}</span>
       <div>
-        <h3><button data-paper-open="paper-{{ .order }}" aria-haspopup="dialog">{{ .title }}</button></h3>
+        <h3><button data-paper-open="paper-{{ .order }}" aria-haspopup="dialog">{{ .title }}</button>{{ if .new }} <b class="new-tag">New</b>{{ end }}</h3>
         {{ with .summary }}<p>{{ . }}</p>{{ end }}
-        <p class="citation">{{ with .coauthors }}with {{ range $n, $author := . }}{{ if $n }}, {{ end }}{{ .name }}{{ end }}{{ end }}{{ with .venue }} &nbsp;·&nbsp; {{ . }}{{ end }}</p>
+        <p class="citation">{{ with .coauthors }}with {{ range $n, $author := . }}{{ if $n }}, {{ end }}{{ .name }}{{ end }}{{ end }}{{ with .venue }}{{ if $paper.coauthors }} &nbsp;·&nbsp; {{ end }}{{ . }}{{ end }}</p>
         {{ with $essay }}<a class="paper-essay" href="{{ .RelPermalink }}" aria-label="Visual essay, {{ .Title }}">Visual essay →</a>{{ end }}
       </div>
       <span aria-hidden="true">↗</span>
     </article>
     <dialog aria-labelledby="title-{{ .order }}" class="paper-modal" id="paper-{{ .order }}">
       <button class="paper-modal__close" data-paper-close type="button" aria-label="Close">×</button>
-      <p class="paper-modal__meta">{{ with .year }}{{ . }} · {{ end }}{{ .status }}{{ with .venue }} · {{ . }}{{ end }}</p>
+      <p class="paper-modal__meta">{{ with .year }}{{ . }} · {{ end }}{{ .status }}{{ with .venue }}{{ if ne . $paper.status }} · {{ . }}{{ end }}{{ end }}</p>
       <h3 id="title-{{ .order }}" class="paper-modal__title">{{ .title }}</h3>
       {{ with .coauthors }}
       <p class="paper__authors">with
