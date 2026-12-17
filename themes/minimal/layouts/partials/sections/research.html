@@ -11,7 +11,7 @@
       <div>
         <h3><button data-paper-open="paper-{{ .order }}" aria-haspopup="dialog">{{ .title }}</button>{{ if .new }} <b class="new-tag">New</b>{{ end }}</h3>
         {{ with .summary }}<p>{{ . }}</p>{{ end }}
-        <p class="citation">{{ with .coauthors }}with {{ range $n, $author := . }}{{ if $n }}, {{ end }}{{ .name }}{{ end }}{{ end }}{{ with .venue }} &nbsp;·&nbsp; {{ . }}{{ end }}</p>
+        <p class="citation">{{ with .coauthors }}with {{ range $n, $author := . }}{{ if $n }}, {{ end }}{{ .name }}{{ end }}{{ end }}{{ with .venue }}{{ if $paper.coauthors }} &nbsp;·&nbsp; {{ end }}{{ . }}{{ end }}</p>
         {{ with $essay }}<a class="paper-essay" href="{{ .RelPermalink }}" aria-label="Visual essay, {{ .Title }}">Visual essay →</a>{{ end }}
       </div>
       <span aria-hidden="true">↗</span>
