@@ -1,0 +1,54 @@
+{{ $map := (resources.Get "air/portland.json").Content | transform.Unmarshal }}
+<figure class="portland">
+  <div class="tabs">
+    <button data-view="0" aria-pressed="true">County wind</button>
+    <button data-view="1" aria-pressed="false">River crossing</button>
+  </div>
+  <svg id="portland" viewBox="0 0 760 610" role="img" aria-label="Portland Generating Station near the eastern edge of Northampton County, Pennsylvania. The Delaware River separates it from Warren County, New Jersey.">
+    <defs>
+      <pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <rect width="9" height="9" fill="#f7cb8f"/>
+        <path d="M0 0V9" stroke="#b64a23" stroke-width="2"/>
+      </pattern>
+      <path id="county-pa" d="{{ $map.pa }}"/>
+      <clipPath id="county-clip"><use href="#county-pa"/></clipPath>
+      <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#093a29" d="M0 0L7 3.5 0 7Z"/></marker>
+    </defs>
+    <g id="geography">
+      <use href="#county-pa" stroke="#566631" stroke-width="1.5" fill="#e6e3bf"/>
+      <path d="{{ $map.nj }}" stroke="#566631" stroke-width="1.5" fill="#c2d4bc"/>
+      <g class="wind-layer">
+        <path d="{{ $map.down }}" fill="url(#stripes)"/>
+        <path d="{{ $map.up }}" fill="#758c59" clip-path="url(#county-clip)"/>
+        <path transform="rotate({{ $map.angle }})" d="M-144 0H190" stroke="#093a29" stroke-width="4" marker-end="url(#tip)"/>
+      </g>
+      <path d="{{ $map.river }}" stroke="#387c87" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"/>
+    </g>
+    <g class="wind-layer">
+      <path d="M457 211L392 125H222" fill="none" stroke="#093a29" stroke-width="2"/>
+      <text x="220" y="108">Portland station</text>
+      <text x="195" y="386">Northampton</text>
+      <text x="195" y="417">County, PA</text>
+      <text x="558" y="360">Warren</text>
+      <text x="558" y="391">County, NJ</text>
+      <circle cx="457" cy="211" r="10" fill="#093a29" stroke="#faf6ee" stroke-width="3"/>
+    </g>
+    <g class="river-layer">
+      <text x="46" y="76">Pennsylvania</text>
+      <text x="485" y="548">New Jersey</text>
+      <g transform="translate(290 425)">
+        <path d="M0 0L{{ mul 17 (index $map.monitor 0) }} {{ mul 17 (index $map.monitor 1) }}" stroke="#093a29" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle r="12" fill="#093a29" stroke="white" stroke-width="3"/>
+        <text text-anchor="end" x="-22" y="9">Portland station</text>
+        <g transform="translate({{ mul 17 (index $map.monitor 0) }} {{ mul 17 (index $map.monitor 1) }})">
+          <circle r="12" stroke="white" stroke-width="3" fill="#a23e18"/>
+          <text x="20" y="5">Columbia monitor</text>
+          <text x="20" y="38">Knowlton Township</text>
+        </g>
+      </g>
+      <text x="390" y="330">1.9 km</text>
+    </g>
+    <text x="714" y="47">N</text><path d="M725 100V59" stroke="#093a29" stroke-width="3" marker-end="url(#tip)"/>
+  </svg>
+  <figcaption id="map-caption" aria-live="polite">The arrow follows the prevailing wind. Compare the green part of Northampton County upwind with the tiny sliver inside the striped downwind sector. Blue marks the Delaware River.</figcaption>
+</figure>

@@ -13,8 +13,38 @@
       {{ end }}
     {{ end }}
   {{ end }}
+  <h2 id="writing-h">Writing</h2>
+  {{ $essays := slice }}
+  {{ range site.Data.papers }}
+    {{ with .essay }}
+      {{ with site.GetPage . }}{{ $essays = $essays | append . }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with $essays }}
+  <h3 id="essays-h" class="writing-label">Visual essays</h3>
+  <p class="writing-deck">AI-assisted essays on economics research.</p>
+  <ul class="essays" aria-labelledby="essays-h">
+    {{ range sort . "PublishDate" "desc" }}
+      {{ $art := (resources.Get .Params.cover).Resize "1440x webp q88" }}
+      <li>
+        <a class="essay" href="{{ .RelPermalink }}">
+          <img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="" loading="lazy">
+          <div>
+            {{ if not .PublishDate.IsZero }}<time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "January 2, 2006" }}</time>{{ end }}
+            <h4>{{ .Title }}</h4>
+            <p>{{ .Params.teaser }}</p>
+            <span class="essay-read">Read the essay →</span>
+          </div>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+  {{ end }}
   <header class="section__head">
-    <h2 id="writing-h">Writing</h2>
+    <div class="substack-intro">
+      <h3 class="writing-label">Substack</h3>
+      <p class="writing-deck">My own writing (no AI!) on whatever I feel compelled to write about.</p>
+    </div>
     <a href="{{ site.Params.social.substack }}">All on Substack ↗</a>
     <div class="post-controls" hidden>
       <button type="button" aria-controls="posts" aria-label="Previous post">←</button>

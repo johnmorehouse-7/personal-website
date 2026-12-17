@@ -5,12 +5,15 @@
   </header>
   <div id="papers">
     {{ range $i, $paper := sort site.Data.papers "order" }}
+    {{ $essay := false }}
+    {{ with .essay }}{{ $essay = site.GetPage . }}{{ end }}
     <article class="paper" {{ if ge $i 2 }}data-extra{{ end }}>
       <span class="year">{{ .year | default "Working paper" }}</span>
       <div>
         <h3><button data-paper-open="paper-{{ .order }}" aria-haspopup="dialog">{{ .title }}</button></h3>
         {{ with .summary }}<p>{{ . }}</p>{{ end }}
         <p class="citation">{{ with .coauthors }}with {{ range $n, $author := . }}{{ if $n }}, {{ end }}{{ .name }}{{ end }}{{ end }}{{ with .venue }} &nbsp;·&nbsp; {{ . }}{{ end }}</p>
+        {{ with $essay }}<a class="paper-essay" href="{{ .RelPermalink }}" aria-label="Visual essay, {{ .Title }}">Visual essay →</a>{{ end }}
       </div>
       <span aria-hidden="true">↗</span>
     </article>
@@ -30,6 +33,7 @@
       {{ with $links }}
       <div class="paper__links">
         {{ range . }}<a class="btn-ghost" href="{{ .url }}"{{ if not (hasPrefix .url "/") }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}
+        {{ with $essay }}<a class="btn-ghost" href="{{ .RelPermalink }}">Visual essay →</a>{{ end }}
       </div>
       {{ end }}
       {{ end }}
